@@ -8,3 +8,5 @@ Meeting information:
 
 * [ICS Calendar file for first Tuesday meeting](files/Webex_meeting_SusQL_1Tue.ics "First Tuesday ICS calendar file")
 * [ICS Calendar file for third Tuesday meeting](files/Webex_meeting_SusQL_3Tue.ics "First Tuesday ICS calendar file")
+
+(Tip: After downloading the ics file, please import into your calendar.)

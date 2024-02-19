@@ -6,5 +6,5 @@ The meetings are every first and third Tuesday, alternating between AM and PM to
 
 Meeting information:
 
-[ICS Calendar file for first Tuesday meeting](files/Webex_meeting_SusQL_1Tue.ics "First Tuesday ICS calendar file")
-[ICS Calendar file for third Tuesday meeting](files/Webex_meeting_SusQL_3Tue.ics "First Tuesday ICS calendar file")
+* [ICS Calendar file for first Tuesday meeting](files/Webex_meeting_SusQL_1Tue.ics "First Tuesday ICS calendar file")
+* [ICS Calendar file for third Tuesday meeting](files/Webex_meeting_SusQL_3Tue.ics "First Tuesday ICS calendar file")

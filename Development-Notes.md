@@ -1,6 +1,6 @@
-(Work in progress)
-
 # Random notes on developing for SusQL Operator
+
+(Work in progress)
 
 - Operator build has been verified on RHEL and Ubuntu.
 - docker.io and quay.io have been used for container image storage.

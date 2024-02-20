@@ -16,3 +16,5 @@ podman login
 make build && make docker-build
 podman push ${IMG}
 ```
+
+And likewise, when using a development container image, the same `IMG` needs to be specified at deploy time.

@@ -18,3 +18,10 @@ podman push ${IMG}
 ```
 
 And likewise, when using a development container image, the same `IMG` needs to be specified at deploy time.
+
+- Troubleshooting
+
+Log output is useful:
+```
+kubectl logs -n openshift-kepler-operator $( kubectl get pod -n openshift-kepler-operator | grep susql-controller | cut -f 1 -d" " )
+```

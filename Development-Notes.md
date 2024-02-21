@@ -17,7 +17,12 @@ make build && make docker-build
 podman push ${IMG}
 ```
 
-And likewise, when using a development container image, the same `IMG` needs to be specified at deploy time.
+To use a development container image, the following environment variables can be specified at deploy time.
+```
+SUSQL_REGISTRY
+SUSQL_IMAGE_NAME
+SUSQL_IMAGE_TAG
+```
 
 - Troubleshooting
 

@@ -17,6 +17,8 @@ make build && make docker-build
 podman push ${IMG}
 ```
 
+If using `docker` then run `export CONTAINER_TOOL=docker` before building.
+
 To use a development container image, the following environment variables can be specified at deploy time.
 ```
 SUSQL_REGISTRY

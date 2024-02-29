@@ -5,7 +5,7 @@
 - Operator build has been verified on RHEL and Ubuntu.
 - docker.io and quay.io have been used for container image storage.
 - Runtime environments include Kind Clusters, OpenShift local, and full multi-node OpenShift clusters.
-- `podman`, `docker` or other compatible container tool and 'go' are required to build. 
+- `podman`, `docker` or other compatible container tool and `go` are required to build. 
 
 Changes to the `main` branch automatically rebuild and push the container image via github action, but non-main branches or forked repos need to be hand-built and pushed to a developer specific location to avoid overwriting the official images.
 

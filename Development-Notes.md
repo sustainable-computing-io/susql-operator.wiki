@@ -9,7 +9,7 @@
 
 Changes to the `main` branch automatically rebuild and push the container image via github action, but non-main branches or forked repos need to be hand-built and pushed to a developer specific location to avoid overwriting the official images.
 
-- Sample steps to build and push image:
+## Sample steps to build and push image
 
 ```
 export IMG=REGISTRYURL/REPOSITORYNAME/susql-controller:latest
@@ -25,10 +25,28 @@ SUSQL_REGISTRY
 SUSQL_IMAGE_NAME
 SUSQL_IMAGE_TAG
 ```
+## Simple functional verification
+```
+cd susql-operator/test
+oc create -f labelgroups.yaml
+oc create -f training-job-1.yaml
+oc create -f training-job-2.yaml
 
-- Troubleshooting
+bash labelgroups.sh
+sleep 10
+bash labelgroups.sh
 
-Log output is useful:
+# remove test artifacts on completion
+oc delete -f training-job-2.yaml
+oc delete -f training-job-1.yaml
+oc delete -f labelgroups.yaml
+```
+
+## Troubleshooting
+- Verify configuration displayed at install time
+- Double check that Kepler is functioning (e.g., expected output from OpenShift Observe Dashboards
+- Look at SusQL controller pod log output
 ```
 kubectl logs -n openshift-kepler-operator $( kubectl get pod -n openshift-kepler-operator | grep susql-controller | cut -f 1 -d" " )
 ```
+- Verify accessibility and contents of appropriate Prometheus databases. 

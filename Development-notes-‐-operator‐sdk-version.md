@@ -13,7 +13,7 @@ podman login
 make operataor-build && make operator-push
 ```
 
-If necessary export `CONTAINER_TOOL` to `docker` or `podman` before building. (Though at this moment there is an issue open to cleanly support this.
+If necessary export `CONTAINER_TOOL` to `docker` or `podman` before building. (Though at this moment there is an issue open to cleanly support this.)
 
 To use a development container image, the following environment variables can be specified at deploy time.
 ```

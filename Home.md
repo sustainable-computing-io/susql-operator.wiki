@@ -1,3 +1,3 @@
 Welcome to the susql-operator wiki!
 
-At the moment, the operator-sdk version of susql can be found in branch nextgen https://github.com/sustainable-computing-io/susql-operator/tree/nextgen and will be updated to main soon.
+The operator-sdk version of susql has been recently promoted to the `main` branch.  The old Kubebuilder version can currently be found in the `kubebuilder` branch.

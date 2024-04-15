@@ -8,12 +8,12 @@ Changes to the `main` branch will soon automatically rebuild and push the contai
 ## Sample steps to build and push image
 
 ```
-export IMG=REGISTRYURL/REPOSITORYNAME/susql-controller:latest
+export OPERATOR_IMG=REGISTRYURL/REPOSITORYNAME/susql-controller:latest
 podman login
-make build && make docker-build && make docker-push
+make operataor-build && make operator-push
 ```
 
-If using `docker` then run `export CONTAINER_TOOL=docker` before building.
+If necessary export `CONTAINER_TOOL` to `docker` or `podman` before building. (Though at this moment there is an issue open to cleanly support this.
 
 To use a development container image, the following environment variables can be specified at deploy time.
 ```

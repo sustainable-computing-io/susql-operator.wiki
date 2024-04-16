@@ -1,25 +1,23 @@
 # Random notes on developing for SusQL Operator -- recent operator sdk version
 
-(NEEDS UPDATING!!!!!!)
+(ALWAYS UPDATING!!!!!!)
 
 Changes to the `main` branch automatically rebuild and push the container image via github action, but non-main branches or forked repos need to be hand-built and pushed to a developer specific location to avoid overwriting the official images.
 
 ## Sample steps to build and push image
 
+As desired, export `CONTAINER_TOOL` to `docker` or `podman` before building. (Default is `docker`.)
+
 ```
 export OPERATOR_IMG=REGISTRYURL/REPOSITORYNAME/susql-controller:latest
+export CONTAINER_TOOL=podman
 podman login
 make operator-build && make operator-push
 ```
 
-If necessary export `CONTAINER_TOOL` to `docker` or `podman` before building. (Though at this moment there is an issue open to cleanly support this.)
+Todo: verify how to deploy a development bundle. (Perhaps using `deploy.sh` is OK for testing?)
+Todo: verify or create method to specification of deploy-time specifications when using bundle....
 
-To use a development container image, the following environment variables can be specified at deploy time.
-```
-SUSQL_REGISTRY
-SUSQL_IMAGE_NAME
-SUSQL_IMAGE_TAG
-```
 ## Simple functional verification
 ```
 cd susql-operator/test

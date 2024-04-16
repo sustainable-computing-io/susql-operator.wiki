@@ -10,7 +10,7 @@ Changes to the `main` branch will soon automatically rebuild and push the contai
 ```
 export OPERATOR_IMG=REGISTRYURL/REPOSITORYNAME/susql-controller:latest
 podman login
-make operataor-build && make operator-push
+make operator-build && make operator-push
 ```
 
 If necessary export `CONTAINER_TOOL` to `docker` or `podman` before building. (Though at this moment there is an issue open to cleanly support this.)
@@ -43,7 +43,7 @@ oc delete -f labelgroups.yaml
 - Double check that Kepler is functioning (e.g., expected output from OpenShift Observe Dashboards, etc)
 - Look at SusQL controller pod log output
 ```
-kubectl logs -n openshift-kepler-operator $( kubectl get pod -n openshift-kepler-operator | grep susql-controller | cut -f 1 -d" " )
+kubectl logs -n openshift-operators $( kubectl get pod -n openshift-operators | grep susql-operator | cut -f 1 -d" " )
 ```
 - Verify accessibility and contents of appropriate Prometheus databases. 
 - The log level can be changed by editing `zapcore.Level(-2)` in `cmd/main.go` and recreating the container image. (Eventually, log level will be configurable.)

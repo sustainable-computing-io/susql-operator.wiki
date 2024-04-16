@@ -2,8 +2,7 @@
 
 (NEEDS UPDATING!!!!!!)
 
-
-Changes to the `main` branch will soon automatically rebuild and push the container image via github action, but non-main branches or forked repos need to be hand-built and pushed to a developer specific location to avoid overwriting the official images.
+Changes to the `main` branch automatically rebuild and push the container image via github action, but non-main branches or forked repos need to be hand-built and pushed to a developer specific location to avoid overwriting the official images.
 
 ## Sample steps to build and push image
 
@@ -39,7 +38,7 @@ oc delete -f labelgroups.yaml
 ```
 
 ## Troubleshooting
-- Verify configuration displayed at install time
+- Verify configuration displayed at install and run time
 - Double check that Kepler is functioning (e.g., expected output from OpenShift Observe Dashboards, etc)
 - Look at SusQL controller pod log output
 ```

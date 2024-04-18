@@ -1,4 +1,4 @@
-Some commands I have been using with the nextgen branch:
+Some commands I have been using for local development with the nextgen branch:
 
 ```
 git checkout nextgen

@@ -12,6 +12,9 @@ spec:
   image: quay.io/operatorhubio/catalog:latest
   displayName: Community Operators
   publisher: OperatorHub.io
+  updateStrategy:
+    registryPoll:
+      interval: 10m
 ```
 
 Apply the changes:

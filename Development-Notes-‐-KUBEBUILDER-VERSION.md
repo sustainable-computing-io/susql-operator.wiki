@@ -1,4 +1,4 @@
-# Random notes on developing for SusQL Operator -- USING KUBEBUILDER VERSION
+# Random notes on developing for SusQL Operator -- HELM VERSION
 
 (Work in progress)
 

@@ -41,16 +41,5 @@ Currently the following variables can be modified. Searching directly for these 
 - `SAMPLING-RATE`
 
 
-# Upgrading
-- First use the web console GUI to uninstall the operator
-- Run the following commands:
-```
-oc delete -f catalogsource.yaml
-oc patch -n openshift-marketplace OperatorHub cluster --type merge -p '{"spec":{"sources":[{"name":"operatorhubio-catalog","disabled":true},{"name":"community-operators","disabled":true}]}}'
-oc apply -f catalogsource.yaml
-oc patch -n openshift-marketplace OperatorHub cluster --type merge -p '{"spec":{"sources":[{"name":"operatorhubio-catalog","disabled":false},{"name":"community-operators","disabled":false}]}}'
-```
-- Now go back to the "Operator-OperatorHub" web GUI, and reinstall the SusQL operator.
-(There is certainly a better way to upgrade. Though this is more reliable than other approaches I have tried...)
 
 

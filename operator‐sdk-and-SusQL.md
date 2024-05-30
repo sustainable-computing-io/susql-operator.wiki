@@ -13,7 +13,7 @@ make bundle-build bundle-push
 operator-sdk bundle validate $BUNDLE_IMG
 operator-sdk run bundle $BUNDLE_IMG
 
-/// operator-sdk cleanup susql-operator-bundle:v0.0.1   ### how to make this work?
+/// operator-sdk cleanup susql-operator-bundle:v0.0.1
 
 operator-sdk bundle validate $BUNDLE_IMG --select-optional suite=operatorframework
 operator-sdk scorecard $BUNDLE_IMG

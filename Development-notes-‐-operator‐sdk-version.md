@@ -9,7 +9,8 @@ Changes to the `main` branch automatically rebuild and push the container image 
 As desired, export `CONTAINER_TOOL` to `docker` or `podman` before building. (Default is `docker`.)
 
 ```
-export OPERATOR_IMG=REGISTRYURL/REPOSITORYNAME/susql-controller
+export IMG=REGISTRYURL/REPOSITORYNAME/susql-controller
+export IMAGE_TAG_BASE=${IMG}
 export CONTAINER_TOOL=podman
 podman login
 make operator-build && make operator-push

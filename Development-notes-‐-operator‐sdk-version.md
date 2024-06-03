@@ -15,8 +15,19 @@ podman login
 make operator-build && make operator-push
 ```
 
-Todo: verify how to deploy a development bundle. (Perhaps using `deploy.sh` is OK for testing?)
-Todo: verify or create method to specification of deploy-time specifications when using bundle....
+## Trivial early sanity testing
+```
+make test
+make run
+```
+(Use control-c to terminate `make run`)
+
+## Deploy to cluster
+
+- Log in to cluster on the command line using command from "Copy login command" on upper right corner of OpenShift web console
+- `make install`
+- `make deploy`
+
 
 ## Simple functional verification
 ```
@@ -34,6 +45,9 @@ oc delete -f training-job-2.yaml
 oc delete -f training-job-1.yaml
 oc delete -f labelgroups.yaml
 ```
+
+# more clean-up
+`make undeploy && make uninstall`
 
 ## Troubleshooting
 - Verify configuration displayed at install and run time

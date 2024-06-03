@@ -28,6 +28,8 @@ make run
 - `make install`
 - `make deploy`
 
+TODO: resolve internal operator permission error when deployed locally to cluster.
+
 
 ## Simple functional verification
 ```

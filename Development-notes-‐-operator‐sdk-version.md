@@ -53,8 +53,10 @@ oc delete -f labelgroups.yaml
 - Verify configuration displayed at install and run time
 - Double check that Kepler is functioning (e.g., expected output from OpenShift Observe Dashboards, etc)
 - Look at SusQL controller pod log output
-```
-oc logs -n susql-operator-system $( oc get pod -n susql-operator-system | grep susql-operator | cut -f 1 -d" " )
-```
+This command if using locally deployed version:
+`oc logs -n susql-operator-system $( oc get pod -n susql-operator-system | grep susql-operator | cut -f 1 -d" " )`
+This command if installed from OperatorHub:
+`oc logs -n openshift-operators $( oc get pod -n openshift-operators | grep susql-operator | cut -f 1 -d" " )`
+
 - Verify accessibility and contents of appropriate Prometheus databases. 
 - The log level can be changed by editing `zapcore.Level(-2)` in `cmd/main.go` and recreating the container image. (Eventually, log level will be configurable.)

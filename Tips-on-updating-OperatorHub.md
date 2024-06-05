@@ -1,0 +1,14 @@
+# Updating Community OperatorHub
+
+After making changes to the SusQL Operator, we will want to then update the images available from the Community OperatorHub.
+
+- Bump up the version in `susql-operator/VERSION`
+- `make bundle`
+- Push updated files to them `main` branch of the `sustainable-computing-io/susql-operator` repository.
+- Clone `https://github.com/k8s-operatorhub/community-operators`
+- Create a directory in `operators/susql-operator` in your `community-operators` fork that matches the `susql-operator/VERSION` file.
+e.g., if you are creating version `0.0.42` then `mkdir operators/susql-operator/0.0.42`
+- Copy directory structure under `susql-operator/bundle` to `operators/susql-operator/<yourversion>`
+e.g., `cd operators/susql-operator/0.0.42 && cp -r ~/git/susql-operator/bundle/* .` 
+- Do the usual `git add`, `git commit -sm`, `git push` in your `community-operators` fork.
+- Click on the `contribute` button in your github community-operator fork, and follow the process.

@@ -4,16 +4,19 @@
 
 Changes to the `main` branch automatically rebuild and push the container image via github action, but non-main branches or forked repos need to be hand-built and pushed to a developer specific location to avoid overwriting the official images.
 
-## Sample steps to build and push image
+## Sample steps to build and push bundle and container images
 
 As desired, export `CONTAINER_TOOL` to `docker` or `podman` before building. (Default is `docker`.)
 
 ```
+export BUNDLE_IMG="REPOSITORYURL/REPOSITORYNAME/susql-controller:v$(cat VERSION)"
 export IMG=REGISTRYURL/REPOSITORYNAME/susql-controller
 export IMAGE_TAG_BASE=${IMG}
 export CONTAINER_TOOL=podman
 podman login
-make operator-build && make operator-push
+make all
+make bundle-build bundle-push
+make operator-build operator-push
 ```
 
 ## Trivial early sanity testing
@@ -26,11 +29,9 @@ make run
 ## Deploy to cluster
 
 - Log in to cluster on the command line using command from "Copy login command" on upper right corner of OpenShift web console
-- `make install`
-- `make deploy`
-
-TODO: resolve internal operator permission error when deployed locally to cluster.
-
+- Be sure to remove previously installed SusQL operators.
+- `operator-sdk cleanup susql-operator`
+- `operator-sdk run bundle ${BUNDLE_IMG}`
 
 ## Simple functional verification
 ```
@@ -49,21 +50,17 @@ oc delete -f training-job-1.yaml
 oc delete -f labelgroups.yaml
 ```
 
-# more clean-up
-`make undeploy && make uninstall`
-
 ## Troubleshooting
 - Verify configuration displayed at install and run time
 - Double check that Kepler is functioning (e.g., expected output from OpenShift Observe Dashboards, etc)
 - Look at SusQL controller pod log output
 
-This command if using locally deployed version:
+Depending on how the operator is installed it may be in one of the following namespaces:
+- `susql-operator-system`, `openshift-operators`, or `default`
+
 ```
-oc logs -n susql-operator-system $( oc get pod -n susql-operator-system | grep susql-operator | cut -f 1 -d" " )
-```
-This command if installed from OperatorHub:
-```
-oc logs -n openshift-operators $( oc get pod -n openshift-operators | grep susql-operator | cut -f 1 -d" " )
+oc project default
+oc logs $( oc get pod | grep susql-operator | cut -f 1 -d" " )
 ```
 
 - Verify accessibility and contents of appropriate Prometheus databases. 

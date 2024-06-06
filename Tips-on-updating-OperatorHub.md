@@ -1,6 +1,7 @@
 # Updating Community OperatorHub
 
 After making changes to the SusQL Operator, we will want to then update the images available from the Community OperatorHub.
+(Tip: if you have been testing with images and files pushed to your personal repository, be sure that the bundle yaml files you will push to OperatorHub no longer container references to your personal repository.)
 
 ## Operations in the `sustainable-computing-io/susql-operator` repository
 - Bump up the version in `susql-operator/VERSION`

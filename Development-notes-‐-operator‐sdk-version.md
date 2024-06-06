@@ -6,7 +6,10 @@ Changes to the `main` branch automatically rebuild and push the container image 
 
 ## Sample steps to build and push bundle and container images
 
-As desired, export `CONTAINER_TOOL` to `docker` or `podman` before building. (Default is `docker`.)
+Tips:
+- Set the default namespace to a known working location, such as `oc project default`.
+- To force a newly updated image to be used, bump up the version count in the `VERSION` file.
+- As desired, export `CONTAINER_TOOL` to `docker` or `podman` before building. (Default is `docker`.)
 
 ```
 export BUNDLE_IMG="REPOSITORYURL/REPOSITORYNAME/susql-controller:v$(cat VERSION)"

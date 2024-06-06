@@ -51,6 +51,8 @@ oc delete -f labelgroups.yaml
 ```
 
 ## Troubleshooting
+- Make sure user monitoring is set up correctly. (Messing with label settings can be an unsupported action, consider verification within a newly created namespace...)
+- Is Kepler source correct?
 - Verify configuration displayed at install and run time
 - Double check that Kepler is functioning (e.g., expected output from OpenShift->Observe->Dashboards, etc)
 - Try looking at OpenShift->Observe->Metrics searches such as:

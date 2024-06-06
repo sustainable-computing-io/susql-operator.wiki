@@ -53,6 +53,9 @@ oc delete -f labelgroups.yaml
 ## Troubleshooting
 - Verify configuration displayed at install and run time
 - Double check that Kepler is functioning (e.g., expected output from OpenShift Observe Dashboards, etc)
+- Try looking at OpenShift->Observe->Metrics searches such as:
+  - `kepler_container_joules_total`
+  - `kepler_container_joules_total{container_namespace="default"}`
 - Look at SusQL controller pod log output
 
 Depending on how the operator is installed it may be in one of the following namespaces:

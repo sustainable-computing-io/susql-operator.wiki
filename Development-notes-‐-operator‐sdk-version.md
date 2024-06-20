@@ -74,3 +74,13 @@ oc logs $( oc get pod | grep susql-operator | cut -f 1 -d" " )
 
 - Verify accessibility and contents of appropriate Prometheus databases. 
 - The log level can be changed by editing `zapcore.Level(-2)` in `cmd/main.go` and recreating the container image. (Eventually, log level will be configurable.)
+- To allow CLI access to the SusQL container change the final tag in the `gcr.io` line in the `Dockerfile` from `:nonroot` to `:debug`. For example: `FROM gcr.io/distroless/static:debug`
+- With a debug container in place modify the `containers.command` spec in `config/manager/manager.yaml` from `- /manager` to something like the following, and then rebuild and redeploy. This will hopefully allow viewing the final log errors.
+```
+        - sh
+        - -c
+        - |
+          /manager
+          echo manager finished. sleeping
+          sleep 3600
+```

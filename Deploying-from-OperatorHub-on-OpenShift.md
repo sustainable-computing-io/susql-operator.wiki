@@ -39,7 +39,8 @@ Currently the following variables can be modified. Searching directly for these 
 - `SUSQL-PROMETHEUS-DATABASE-URL`
 - `SUSQL-PROMETHEUS-METRICS-URL`
 - `SAMPLING-RATE`
-
-
+- `LEADER-ELECT`
+- `HEALTH-PROBE-BIND-ADDRESS`
+- `METRICS-BIND-ADDRESS`
 
 

@@ -1,5 +1,10 @@
 # Random notes on developing for SusQL Operator -- recent operator sdk version
 
+Environment prereqs:
+- access to OpenShift or other Kubernetes cluster
+- go
+- oc
+
 (ALWAYS UPDATING!!!!!!)
 
 Changes to the `main` branch automatically rebuild and push the container image via github action, but non-main branches or forked repos need to be hand-built and pushed to a developer specific location to avoid overwriting the official images.
@@ -8,6 +13,7 @@ Changes to the `main` branch automatically rebuild and push the container image 
 
 Tips:
 - As of August 26, 2024, it is recommended to locally install operator-sdk version 1.36.1.
+    - soon this will be bumped up to 1.38.0 (late January, 2025?)
 - Set the default namespace to a known working location, such as `oc project default`.
 - To force a newly updated image to be used, bump up the version count in the `VERSION` file.
 - As desired, export `CONTAINER_TOOL` to `docker` or `podman` before building. (Default is `docker`.)

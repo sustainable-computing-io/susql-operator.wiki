@@ -2,8 +2,13 @@
 
 Environment prereqs:
 - access to OpenShift or other Kubernetes cluster
+  - If OpenShift, then between versions 4.13 and 4.17.
+- operator-sdk
+  - https://sdk.operatorframework.io/docs/installation/
 - go
-- oc
+  - 1.22
+- oc/kubectl
+  
 
 (ALWAYS UPDATING!!!!!!)
 

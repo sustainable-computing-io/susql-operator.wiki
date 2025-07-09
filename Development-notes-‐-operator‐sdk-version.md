@@ -6,7 +6,8 @@ Environment prereqs:
 - operator-sdk
   - https://sdk.operatorframework.io/docs/installation/
 - go
-  - 1.23
+  - 1.24
+  - may need to download specific versions: https://go.dev/doc/install
 - oc/kubectl
   
 

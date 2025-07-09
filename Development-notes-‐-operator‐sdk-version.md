@@ -18,8 +18,7 @@ Changes to the `main` branch automatically rebuild and push the container image 
 ## Sample steps to build and push bundle and container images
 
 Tips:
-- As of early July 2025, it is recommended to locally install operator-sdk version 1.40.
-    - soon this will be bumped up
+- As of July 2025, it is recommended to locally install operator-sdk version 1.41.
 - Set the default namespace to a known working location, such as `oc project default`.
 - To force a newly updated image to be used, bump up the version count in the `VERSION` file.
 - As desired, export `CONTAINER_TOOL` to `docker` or `podman` before building. (Default is `docker`.)

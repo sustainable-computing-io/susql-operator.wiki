@@ -42,6 +42,8 @@ make operator-build operator-push
 ```
 make test
 make run
+make lint
+# make test-e2e 
 ```
 (Use control-c to terminate `make run`)
 

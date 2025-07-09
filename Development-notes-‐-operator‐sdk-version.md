@@ -6,7 +6,7 @@ Environment prereqs:
 - operator-sdk
   - https://sdk.operatorframework.io/docs/installation/
 - go
-  - 1.22
+  - 1.23
 - oc/kubectl
   
 
@@ -17,8 +17,8 @@ Changes to the `main` branch automatically rebuild and push the container image 
 ## Sample steps to build and push bundle and container images
 
 Tips:
-- As of August 26, 2024, it is recommended to locally install operator-sdk version 1.36.1.
-    - soon this will be bumped up to 1.38.0 (late January, 2025?)
+- As of early July 2025, it is recommended to locally install operator-sdk version 1.40.
+    - soon this will be bumped up
 - Set the default namespace to a known working location, such as `oc project default`.
 - To force a newly updated image to be used, bump up the version count in the `VERSION` file.
 - As desired, export `CONTAINER_TOOL` to `docker` or `podman` before building. (Default is `docker`.)

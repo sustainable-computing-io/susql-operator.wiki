@@ -9,6 +9,9 @@ Environment prereqs:
   - 1.24
   - may need to download specific versions: https://go.dev/doc/install
 - oc/kubectl
+- kind
+  - https://kind.sigs.k8s.io
+
   
 
 (ALWAYS UPDATING!!!!!!)

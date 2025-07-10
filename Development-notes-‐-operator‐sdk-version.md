@@ -1,31 +1,30 @@
-# Random notes on developing for SusQL Operator -- recent operator sdk version
+# Random notes on developing for SusQL Operator 
 
-Environment prereqs:
+(ALWAYS UPDATING!!!!!!)
+
+Development environment prereqs:
 - access to OpenShift or other Kubernetes cluster
-  - If OpenShift, then between versions 4.13 and 4.17.
-- operator-sdk
+  - If OpenShift, then between versions 4.13 and 4.17. (Older and newer versions will probably work, but may not have been tested.)
+- operator-sdk (use latest version supported by susql. currently 1.41)
   - https://sdk.operatorframework.io/docs/installation/
 - go
   - 1.24
   - may need to download specific versions: https://go.dev/doc/install
 - oc/kubectl
-- kind
+- kind (for end to end testing)
   - https://kind.sigs.k8s.io
+- Currently using RHEL 9 for development environment. Other flavors of Linux should also work.)
 
-  
-
-(ALWAYS UPDATING!!!!!!)
 
 Changes to the `main` branch automatically rebuild and push the container image via github action, but non-main branches or forked repos need to be hand-built and pushed to a developer specific location to avoid overwriting the official images.
 
 ## Sample steps to build and push bundle and container images
 
 Tips:
-- As of July 2025, it is recommended to locally install operator-sdk version 1.41.
 - Set the default namespace to a known working location, such as `oc project default`.
 - To force a newly updated image to be used, bump up the version count in the `VERSION` file.
 - As desired, export `CONTAINER_TOOL` to `docker` or `podman` before building. (Default is `docker`.)
-- If an official SusQL operator is installed on the cluster, be sure to uninstall it first.
+- If another version of SusQL operator is installed on the cluster, be sure to uninstall it first.
 
 ```
 export BUNDLE_IMG="REPOSITORYURL/REPOSITORYNAME/susql-controller:v$(cat VERSION)"

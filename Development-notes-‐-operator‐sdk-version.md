@@ -1,6 +1,6 @@
 # Random notes on developing for SusQL Operator 
 
-(ALWAYS UPDATING!!!!!!)
+(Work in Progress)
 
 Development environment prereqs:
 - access to OpenShift or other Kubernetes cluster
